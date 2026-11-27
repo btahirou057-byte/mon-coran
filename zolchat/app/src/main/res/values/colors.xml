@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zol_dark_green">#075B46</color>
+    <color name="zol_green">#25D366</color>
+    <color name="zol_white">#FFFFFF</color>
+    <color name="zol_background">#F5F7F2</color>
+    <color name="zol_text">#202124</color>
+    <color name="zol_night">#0B1411</color>
+</resources>

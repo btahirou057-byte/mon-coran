@@ -1,0 +1,12 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+# Fichiers de configuration privés : ne jamais les committer
+app/google-services.json
+*.jks
+*.keystore
+keystore.properties
+functions/node_modules/

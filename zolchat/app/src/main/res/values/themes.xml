@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ZolChat" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/zol_background</item>
+        <item name="android:statusBarColor">@color/zol_dark_green</item>
+        <item name="android:navigationBarColor">@color/zol_background</item>
+    </style>
+
+    <style name="Theme.ZolChat.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/zol_dark_green</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.ZolChat</item>
+    </style>
+</resources>
