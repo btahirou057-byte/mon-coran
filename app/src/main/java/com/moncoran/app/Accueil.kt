@@ -59,6 +59,7 @@ fun AccueilScreen(
     onAudio: () -> Unit,
     onPrayer: () -> Unit,
     onQibla: () -> Unit,
+    onHifz: () -> Unit,
     onTasbih: () -> Unit,
     onDua: () -> Unit,
     onProphets: () -> Unit,
@@ -112,7 +113,8 @@ fun AccueilScreen(
                 Triple("📖", tr("Lire le Coran", "Read Quran", "阅读古兰经", "اقرأ القرآن"), onQuran),
                 Triple("🎧", "Audio", onAudio),
                 Triple("🕌", tr("Heures de prière", "Prayer times", "礼拜时间", "مواقيت الصلاة"), onPrayer),
-                Triple("🧭", "Qibla", onQibla)
+                Triple("🧭", "Qibla", onQibla),
+                Triple("🧠", tr("Mémoriser", "Memorize", "背诵", "الحفظ"), onHifz)
             )
         )
 
@@ -160,6 +162,7 @@ fun QuranApp() {
     var showInvocations by remember { mutableStateOf(false) }
     var showProphets by remember { mutableStateOf(false) }
     var showCalendar by remember { mutableStateOf(false) }
+    var showHifz by remember { mutableStateOf(false) }
     var fromHome by remember { mutableStateOf(false) }
 var autoPlayNext by remember { mutableStateOf(false) }
     val tabs = listOf(
@@ -185,6 +188,7 @@ var autoPlayNext by remember { mutableStateOf(false) }
                             showTasbih = false
                             showProphets = false
                             showCalendar = false
+                            showHifz = false
                             fromHome = false
                         },
                         icon = { Text(listOf("🏠", "📖", "🎧", "🕌", "🧭", "☪")[index]) },
@@ -203,11 +207,13 @@ var autoPlayNext by remember { mutableStateOf(false) }
                 0 -> when {
                     showProphets -> ProphetsScreen(onBack = { showProphets = false })
                     showCalendar -> HijriCalendarScreen(onBack = { showCalendar = false })
+                    showHifz -> HifzScreen(surahs = surahs, onBack = { showHifz = false })
                     else -> AccueilScreen(
                         onQuran = { selectedTab = 1 },
                         onAudio = { selectedTab = 2 },
                         onPrayer = { selectedTab = 3 },
                         onQibla = { selectedTab = 4 },
+                        onHifz = { showHifz = true },
                         onTasbih = { fromHome = true; showTasbih = true; selectedTab = 5 },
                         onDua = { fromHome = true; showInvocations = true; selectedTab = 5 },
                         onProphets = { showProphets = true },

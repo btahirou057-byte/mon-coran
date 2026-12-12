@@ -487,7 +487,7 @@ private val ayahInline = mapOf(
         Placeholder(36.sp, 36.sp, PlaceholderVerticalAlign.Center)
     ) { num -> AyahBadge(num) }
 )
-private suspend fun fetchAudio(context: Context, url: String): File? =
+internal suspend fun fetchAudio(context: Context, url: String): File? =
     withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, "audio").apply { mkdirs() }
         val file = File(dir, url.substringAfter("/audio/").replace("/", "_"))
