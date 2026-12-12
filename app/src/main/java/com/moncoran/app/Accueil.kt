@@ -114,7 +114,7 @@ fun AccueilScreen(
                 Triple("🎧", "Audio", onAudio),
                 Triple("🕌", tr("Heures de prière", "Prayer times", "礼拜时间", "مواقيت الصلاة"), onPrayer),
                 Triple("🧭", "Qibla", onQibla),
-                Triple("🧠", tr("Mémoriser", "Memorize", "背诵", "الحفظ"), onHifz)
+                Triple("🧠", tr("Par cœur", "By heart", "背诵", "الحفظ"), onHifz)
             )
         )
 
