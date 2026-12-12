@@ -50,7 +50,8 @@ private val ScreenGold = Color(0xFFD6AE58)
 data class PrayerCity(
     val name: String,
     val latitude: Double,
-    val longitude: Double
+    val longitude: Double,
+    val timeZoneId: String? = null
 )
 
 private val cities = listOf(
@@ -620,6 +621,8 @@ var azimuth by remember { mutableFloatStateOf(0f) }
                 "أمسك الهاتف بشكل أفقي. تشير الكعبة 🕋 إلى اتجاه مكة."
             )
         )
+        Spacer(Modifier.height(16.dp))
+        AdBanner()
     }
 }
 

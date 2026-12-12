@@ -27,6 +27,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -34,16 +35,28 @@ import kotlinx.coroutines.withContext
 
 private val PrayerGold = Color(0xFFD6AE58)
 
-private fun computeTimes(lat: Double, lon: Double, date: Date): PrayerTimes {
+// Calcule les horaires pour la date du jour *dans le fuseau de la ville*
+// (dayOffset = 1 pour demain).
+private fun computeTimes(
+    lat: Double,
+    lon: Double,
+    nowMillis: Long,
+    timeZone: TimeZone,
+    dayOffset: Int = 0
+): PrayerTimes {
+    val c = Calendar.getInstance(timeZone)
+    c.timeInMillis = nowMillis
+    c.add(Calendar.DAY_OF_YEAR, dayOffset)
     return PrayerTimes(
         Coordinates(lat, lon),
-        DateComponents.from(date),
+        DateComponents(c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH)),
         CalculationMethod.MUSLIM_WORLD_LEAGUE.getParameters()
     )
 }
 
-private fun fmtTime(date: Date): String =
-    SimpleDateFormat("HH:mm", Locale.getDefault()).format(date)
+// Affiche l'heure dans le fuseau horaire de la ville choisie
+private fun fmtTime(date: Date, timeZone: TimeZone): String =
+    SimpleDateFormat("HH:mm", Locale.getDefault()).apply { this.timeZone = timeZone }.format(date)
 
 private suspend fun findCity(context: Context, query: String): PrayerCity? =
     withContext(Dispatchers.IO) {
@@ -59,7 +72,8 @@ private suspend fun findCity(context: Context, query: String): PrayerCity? =
             return@withContext PrayerCity(
                 r.getString("name") + ", " + r.optString("country"),
                 r.getDouble("latitude"),
-                r.getDouble("longitude")
+                r.getDouble("longitude"),
+                r.optString("timezone").ifBlank { null }
             )
         } catch (e: Exception) {
         }
@@ -98,6 +112,7 @@ fun PrayerHome() {
     var latitude by remember { mutableDoubleStateOf(9.6412) }
     var longitude by remember { mutableDoubleStateOf(-13.5784) }
     var locationName by remember { mutableStateOf("Conakry") }
+    var timeZone by remember { mutableStateOf(TimeZone.getDefault()) }
     var message by remember { mutableStateOf("") }
     var cityQuery by remember { mutableStateOf("") }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -107,6 +122,7 @@ fun PrayerHome() {
         if (loc != null) {
             latitude = loc.latitude
             longitude = loc.longitude
+            timeZone = TimeZone.getDefault()
             locationName = tr("Position GPS", "GPS location", "GPS位置", "موقع GPS")
             message = tr(
                 "Position détectée avec succès.",
@@ -142,14 +158,14 @@ fun PrayerHome() {
         }
     }
 
-    val dayKey = remember(now) {
-        val c = Calendar.getInstance()
+    val dayKey = remember(now, timeZone) {
+        val c = Calendar.getInstance(timeZone)
         c.timeInMillis = now
         c.get(Calendar.YEAR) * 1000 + c.get(Calendar.DAY_OF_YEAR)
     }
 
-    val times = remember(latitude, longitude, dayKey) {
-        runCatching { computeTimes(latitude, longitude, Date(now)) }.getOrNull()
+    val times = remember(latitude, longitude, dayKey, timeZone) {
+        runCatching { computeTimes(latitude, longitude, now, timeZone) }.getOrNull()
     }
 
     LaunchedEffect(Unit) {
@@ -192,11 +208,13 @@ fun PrayerHome() {
             onClick = {
                 if (cityQuery.isNotBlank()) {
                     scope.launch {
-                        message = "Recherche..."
+                        message = tr("Recherche...", "Searching...", "搜索中...", "جارٍ البحث...")
                         val found = findCity(context, cityQuery)
                         if (found != null) {
                             latitude = found.latitude
                             longitude = found.longitude
+                            timeZone = found.timeZoneId?.let { TimeZone.getTimeZone(it) }
+                                ?: TimeZone.getDefault()
                             locationName = found.name
                             message = ""
                         } else {
@@ -263,11 +281,8 @@ fun PrayerHome() {
 
             val next = list.firstOrNull { it.second.time > now }
 
-            val tomorrowFajr = remember(latitude, longitude, dayKey) {
-                val t = Calendar.getInstance()
-                t.timeInMillis = now
-                t.add(Calendar.DAY_OF_YEAR, 1)
-                computeTimes(latitude, longitude, t.time).fajr
+            val tomorrowFajr = remember(latitude, longitude, dayKey, timeZone) {
+                computeTimes(latitude, longitude, now, timeZone, dayOffset = 1).fajr
             }
 
             val nextName = next?.first ?: tr("Fajr", "Fajr", "晨礼", "الفجر")
@@ -331,7 +346,7 @@ fun PrayerHome() {
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(name, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Green)
-                        Text(fmtTime(time), fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                        Text(fmtTime(time, timeZone), fontSize = 18.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
