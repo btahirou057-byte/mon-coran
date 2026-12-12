@@ -16,8 +16,8 @@ import com.google.android.gms.ads.MobileAds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-// ID de TEST de Google : à remplacer par votre vrai ID AdMob après la publication
-internal const val BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/6300978111"
+// Bloc d'annonces AdMob « Bannière prières » de l'application Mon Coran
+internal const val BANNER_AD_UNIT_ID = "ca-app-pub-2609581421896510/9833404089"
 
 private var adsReady by mutableStateOf(false)
 

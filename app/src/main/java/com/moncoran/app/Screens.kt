@@ -621,6 +621,8 @@ var azimuth by remember { mutableFloatStateOf(0f) }
                 "أمسك الهاتف بشكل أفقي. تشير الكعبة 🕋 إلى اتجاه مكة."
             )
         )
+        Spacer(Modifier.height(16.dp))
+        AdBanner()
     }
 }
 
