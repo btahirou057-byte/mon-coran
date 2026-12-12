@@ -373,8 +373,6 @@ fun PrayerHome() {
                 color = Color.Red
                         )
         }
-        Spacer(modifier = Modifier.height(16.dp))
-        AdBanner()
     }
 }
         

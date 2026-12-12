@@ -2,7 +2,7 @@
 
 **Application : Coran – Votre compagnon spirituel** (com.moncoran.app)
 
-**Dernière mise à jour : 5 décembre 2026**
+**Dernière mise à jour : 12 décembre 2026**
 
 ## 1. Introduction
 
@@ -10,7 +10,7 @@ Cette politique explique comment l'application « Coran – Votre compagnon spir
 
 ## 2. Données collectées
 
-Nous ne collectons aucune donnée personnelle et nous n'exigeons ni compte, ni adresse e-mail, ni numéro de téléphone. Toutefois, le service de publicité décrit à la section 5 peut collecter certaines informations sur votre appareil.
+Nous ne collectons aucune donnée personnelle et nous n'exigeons ni compte, ni adresse e-mail, ni numéro de téléphone.
 
 ## 3. Localisation
 
@@ -20,13 +20,17 @@ Si vous l'autorisez, l'application utilise la position de votre appareil uniquem
 
 Les préférences que vous choisissez (langue, mode sombre, favoris, compteur de Tasbih) sont enregistrées uniquement sur votre appareil. Elles sont supprimées si vous désinstallez l'application.
 
-## 5. Publicité et services tiers
+## 5. Publicité et services en ligne
 
-L'application affiche de la publicité dans une partie de l'application, grâce au service **Google AdMob**. Ce service peut utiliser l'identifiant publicitaire de votre appareil, votre adresse IP et des informations techniques (modèle, version d'Android) pour afficher des annonces. Nous n'avons pas accès à ces données.
+L'application **n'affiche aucune publicité** et n'utilise aucun service de publicité ni de mesure d'audience.
 
-Pour en savoir plus : https://policies.google.com/privacy
+Certaines fonctions utilisent Internet :
 
-Vous pouvez réinitialiser ou désactiver la personnalisation des annonces dans les paramètres Android (Google > Annonces).
+- **Écoute des récitations** : les fichiers audio sont lus depuis cdn.islamic.network.
+- **Traductions** : les traductions des versets sont chargées depuis api.alquran.cloud.
+- **Recherche d'une ville** pour les horaires de prière : le nom de la ville que vous tapez est envoyé à geocoding-api.open-meteo.com. Si ce service ne répond pas, il est envoyé au service de géocodage intégré à Android.
+
+Ces services reçoivent, comme tout site web, l'adresse IP de votre appareil. Aucune information personnelle ni votre position GPS ne leur est envoyée par l'application.
 
 ## 6. Partage
 
